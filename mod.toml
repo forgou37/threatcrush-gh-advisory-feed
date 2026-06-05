@@ -1,0 +1,28 @@
+[module]
+name = "gh-advisory-feed"
+version = "0.1.0"
+description = "Polls the public GitHub Advisory Database and emits ThreatEvents for new high/critical security advisories"
+author = "nullref"
+license = "MIT"
+homepage = "https://github.com/nullref-ai/threatcrush-gh-advisory-feed"
+
+[module.pricing]
+type = "free"
+
+[module.requirements]
+threatcrush = ">=0.2.0"
+os = ["linux", "darwin"]
+capabilities = ["network:outbound"]
+
+[module.config.defaults]
+enabled = true
+# How often to poll the GitHub Advisory Database (seconds). Default 1 hour.
+# Unauthenticated rate limit: 60 req/h. With github_token: 5000 req/h.
+poll_interval_seconds = 3600
+# Package ecosystem filter: "npm", "pip", "go", "maven", "rubygems", "rust",
+# "nuget", "composer", "erlang", "actions", "pub", "swift", or "all"
+ecosystem = "all"
+# Minimum severity to emit: "low", "medium", "high", "critical"
+min_severity = "high"
+# Optional GitHub personal access token (increases rate limit to 5000/h)
+# github_token = ""

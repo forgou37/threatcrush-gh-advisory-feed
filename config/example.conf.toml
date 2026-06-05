@@ -1,0 +1,14 @@
+# ThreatCrush gh-advisory-feed module configuration example.
+# Copy to ~/.threatcrush/threatcrushd.conf.d/gh-advisory-feed.conf.toml
+# then restart the daemon: threatcrush stop && threatcrush start
+
+[module.gh-advisory-feed]
+enabled = true
+# Poll every hour (unauthenticated rate limit is 60 req/h)
+poll_interval_seconds = 3600
+# Filter to a specific ecosystem or "all"
+ecosystem = "all"
+# Only emit "high" and "critical" advisories
+min_severity = "high"
+# Optional: add a GitHub PAT to raise the rate limit to 5000 req/h
+# github_token = "ghp_..."
